@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Match Your Mood</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="startScreen">
+    <button id="startGameBtn">Play</button>
+  </div>
+  <div class="front-page">
+    <div class="gameplay">
+      <h1 class="header top hidden">Match the Cards</h1>
+      <div id="countdown" class="hidden">
+  <div id="countdownText">3</div>
+</div>
+      <h2 id="timer" class="hidden">Time Left: 30s</h2>
+      <div id="game-board" class="hidden"></div>
+      <div id="message" class="hidden">🎉 You matched all pairs!</div>
+      <button id="restart" class="hidden">🔁 Play Again</button>
+
+      <div>
+        <h1 class="header">MIX & MATCH</h1>
+        <h3 class="subheader">Unlock Your Reward.</h3>
+      </div>
+
+      <div id="nextLevelPrompt" class="hidden">
+        <p>🎯 Great job! Want to challenge Level <span id="next-level-number"></span> for more rewards?</p>
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+      </div>
+
+      <div id="failOverlay" class="hidden">
+  <div class="fail-box">
+    <p>⏱️ Time's up!</p>
+    <button id="retryBtn">Try Again</button>
+    <button id="getRewardBtn">Get Reward</button>
+  </div>
+</div>
+
+    </div>
+    <div class="rewards-container">
+      <h3 class="subheader">REWARD TIERS</h3>
+      <ul class="prize-list">
+        <li>First round - $10</li>
+        <li>2nd round - $20</li>
+         <li>3rd round - $30</li>
+          <li>4th round - $30 + lucky draw for eye touch pro & q.lumi. <br>Bi weekly draw</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="submitModal" class="modal">
+  <div class="modal-content custom-submission">
+    <h2 class="score-label">YOUR SCORE</h2>
+    <div class="score-value">Level<span id="finalScoreText">0</span><br><span id="seconds">seconds</span></div>
+    <p class="score-note">OGAWA will send your rewards through our official WhatsApp account.</p>
+
+    <label>Name:</label>
+    <input type="text" id="finalName" placeholder="Your Name" />
+
+    <label>Phone Number:</label>
+    <input type="text" id="finalPhone" placeholder="Phone Number" />
+
+    <div class="pdpa-text">
+      <strong>PDPA Consent Statement:</strong>
+      <p>
+        By submitting this form, you consent to the collection and use of your personal data
+        by OGAWA Singapore for the purpose of game participation, reward fulfilment,
+        and future communications, in accordance with the Personal Data Protection Act (PDPA).
+      </p>
+    </div>
+
+<div class="pdpa-checkbox">
+  <input type="checkbox" id="pdpaCheck" />
+  <label for="pdpaCheck">I agree to the PDPA terms and conditions.</label>
+</div>
+
+    <button id="submitScoreBtn" class="next-button">NEXT</button>
+    <h1 class="header top">LEADERBOARD</h1>
+    <ul id="leaderboard"></ul>
+  </div>  
+</div>
+
+<div id="loadingOverlay" class="modal">
+  <div class="modal-content">
+    <p>Submitting your score<span id="loadingDots">.</span></p>
+  </div>
+</div>
+
+  <div id="resultPanel" class="result-modal">
+  <div class="result-modal-content">
+    <h3>Your Result</h3>
+    <p id="positionText"></p>
+    <p id="rewardText"></p>
+    <p id="luckyDrawText"></p>
+    <button id="closeResultBtn">Restart</button>
+  </div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,538 @@
+body {
+  font-family: 'Montserrat', sans-serif !important;
+  text-align: center;
+  background: #f3f8ff;
+  color: white;
+  background-image: url(image/bg.jpg);
+    background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  margin: 0;
+  padding: 20px;
+overflow: hidden;
+}
+
+#startScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#startGameBtn {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 8vw;
+  padding:20%;
+  border: none;
+  border-radius: 50%;
+  background-color: #b094ff;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+
+.header.top{
+  font-size: 9vw;
+}
+
+.header {
+  color: #b094ff;
+  font-size: 7vw;
+  line-height: 16px;
+  font-weight: normal;
+}
+
+.front-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+
+}
+.gameplay {
+  text-align: center;
+}
+
+#restart {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  background-color: #4caf50;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.rewards-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #0d1224;
+  color: white;
+  padding: 2vh 5%;
+  font-size: clamp(10px, 2vw, 14px);
+  text-align: left;
+  z-index: 1000;
+}
+
+#restart:hover {
+  background-color: #45a049;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#game-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  gap: 10px;
+  justify-content: center;
+  margin-top: 30px;
+  padding: 0 10px;
+}
+
+#game-board.level-1 { grid-template-columns: repeat(4, 1fr); } /* 3 rows x 4 */
+#game-board.level-2 { grid-template-columns: repeat(4, 1fr); } /* 4 x 4 */
+#game-board.level-3 { grid-template-columns: repeat(5, 1fr); } /* 5 x 4 */
+#game-board.level-4 { grid-template-columns: repeat(6, 1fr); } /* 6 x 4 */
+
+.card {
+  aspect-ratio: 1;
+  background: #ccc;
+  border-radius: 10px;
+  font-size: 2.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.3s;
+}
+
+.card.flipped {
+  background: #fff;
+}
+
+.card.matched {
+  background: lightgreen;
+  cursor: default;
+}
+
+#message {
+  margin-top: 20px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+#nextLevelPrompt {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+#nextLevelPrompt p {
+  font-size: 22px;
+  margin-bottom: 20px;
+  max-width: 80%;
+}
+
+#nextLevelPrompt button {
+  margin: 10px;
+  padding: 12px 24px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background-color: #4caf50;
+  color: white;
+}
+
+#noBtn {
+  background-color: #f44336;
+  color: white;
+}
+
+#failOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  z-index: 4000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fail-box {
+  text-align: center;
+  background: #1e1e2f;
+  padding: 30px 20px;
+  border-radius: 12px;
+  max-width: 80%;
+}
+
+.fail-box p {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.fail-box button {
+  margin: 10px;
+  padding: 12px 24px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#retryBtn { background-color: #4caf50; color: white; }
+#getRewardBtn { background-color: #f44336; color: white; }
+
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 24px;
+  }
+
+  #timer {
+    font-size: 18px;
+  }
+
+  #restart {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  #message {
+    font-size: 18px;
+  }
+}
+
+#startGameBtn:hover {
+  background-color: #1976D2;
+}
+
+#countdown {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  height: 100%;
+  z-index: 9999;
+  overflow-y: scroll; /* Allow scroll */
+}
+
+/* Modal content styling */
+.custom-submission {
+    background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  text-align: left;
+  padding-left: 20px;
+  padding-right: 20px;
+  border-radius: 20px;
+}
+
+.score-label {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.score-value {
+  text-align: center;
+  font-size: 32px;
+  font-weight: normal;
+  margin-bottom: 10px;
+color:#b094ff;
+}
+
+.score-note {
+  text-align: center;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+#submitModal input[type="text"] {
+  width: 85%;
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.pdpa-text {
+  font-size: 12px;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.pdpa-checkbox {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.pdpa-checkbox input[type="checkbox"] {
+  margin-right: 10px;
+  width: 18px;
+  height: 18px;
+}
+
+.next-button {
+  display: block;
+  margin: 0 auto;
+  padding: 12px 30px;
+  background-color: #0c0c1f;
+  color: white;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+#loadingOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8); /* opaque black overlay */
+  z-index: 9999;
+}
+
+#loadingOverlay .modal-content {
+  background: transparent;         /* transparent box */
+  box-shadow: none;                /* remove any shadow */
+  color: white;                    /* make text visible */
+  font-size: 20px;
+  font-weight: bold;
+}
+
+#loadingOverlay .modal-content {
+  margin: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#seconds{
+  font-size: 18px;
+}
+
+.result-modal{
+  display: none;
+  color: white;  
+  height:100vh;
+}
+
+#resultPanel {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#resultPanel .modal-content {
+  text-align: center;
+  margin: 0;
+}
+
+button {
+  display: block;
+  margin: 0 auto;
+  padding: 12px 30px;
+  background-color: #0c0c1f;
+  color: white;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  body {
+    overflow: hidden;
+  }
+
+  .front-page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .gameplay {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .header.top {
+    font-size: 2.5rem;
+    margin: 20px 0 10px;
+  }
+
+  #timer {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+
+  #game-board {
+    display: grid;
+    gap: 12px;
+    padding: 10px 0;
+    justify-content: center;
+    align-content: start;
+    width: auto;
+    flex-grow: 1;
+    overflow-y: auto;
+  }
+
+  /* Balanced card size per level */
+  #game-board.level-1 { grid-template-columns: repeat(4, 100px); }
+  #game-board.level-2 { grid-template-columns: repeat(4, 100px); }
+  #game-board.level-3 { grid-template-columns: repeat(5, 90px); }
+  #game-board.level-4 { grid-template-columns: repeat(6, 80px); }
+
+  .card {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    font-size: 2.2rem;
+    border-radius: 10px;
+  }
+
+  .header {
+    font-size: 2rem;
+  }
+
+  .subheader {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+
+  #restart {
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+
+  .rewards-container {
+    font-size: 15px;
+    padding: 12px 40px;
+  }
+
+  #nextLevelPrompt p {
+    font-size: 20px;
+    max-width: 70%;
+  }
+
+  #nextLevelPrompt button {
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+
+  .fail-box {
+    max-width: 400px;
+    padding: 30px 20px;
+  }
+
+  .fail-box p {
+    font-size: 20px;
+  }
+
+  .fail-box button {
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+
+  .score-label {
+    font-size: 22px;
+  }
+
+  .score-value {
+    font-size: 32px;
+  }
+
+  .score-note {
+    font-size: 14px;
+  }
+
+  #submitModal input[type="text"] {
+    font-size: 16px;
+  }
+
+  .pdpa-text {
+    font-size: 13px;
+  }
+
+  .pdpa-checkbox {
+    font-size: 14px;
+  }
+
+  .next-button {
+    font-size: 18px;
+    padding: 10px 24px;
+  }
+
+  #seconds {
+    font-size: 18px;
+  }
+
+  #startGameBtn {
+    font-size: 3rem;
+    padding: 80px;
+  }
+
+  #countdownText {
+    font-size: 4rem;
+  }
+}
+
+
